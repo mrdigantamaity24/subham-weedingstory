@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '../data/weddingData';
+import { ChevronDown, Globe, Menu, X } from 'lucide-react';
+import { useLanguage } from '../context/useLanguage';
 import MusicToggle from './MusicToggle';
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -42,14 +43,14 @@ export default function Navbar() {
       }}
     >
       <nav
-        aria-label="প্রধান নেভিগেশন"
+        aria-label={t.navAriaLabel}
         className="container-wide"
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           height: '4.25rem',
-          gap: '1rem',
+          gap: '0.65rem',
         }}
       >
         {/* Couple Monogram / Brand */}
@@ -60,10 +61,10 @@ export default function Navbar() {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.5rem',
+            gap: '0.48rem',
             fontFamily: 'var(--font-serif-bn)',
             fontWeight: 700,
-            fontSize: 'clamp(0.95rem, 3.6vw, 1.12rem)',
+            fontSize: 'clamp(0.92rem, 3.3vw, 1.12rem)',
             color: '#762B3D',
             whiteSpace: 'nowrap',
             flexShrink: 0,
@@ -72,8 +73,8 @@ export default function Navbar() {
           <span
             aria-hidden="true"
             style={{
-              width: '1.9rem',
-              height: '1.9rem',
+              width: '1.85rem',
+              height: '1.85rem',
               borderRadius: '999px',
               background: 'linear-gradient(135deg, #762B3D, #963B51)',
               color: '#FFF8ED',
@@ -81,14 +82,14 @@ export default function Navbar() {
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '0.82rem',
+              fontSize: '0.78rem',
               fontWeight: 600,
               boxShadow: '0 4px 12px rgba(118, 43, 61, 0.2)',
             }}
           >
-            শু·সু
+            {t.brandMonogram}
           </span>
-          <span>শুভম ও সুপর্ণা</span>
+          <span className="nav-brand-title">{t.brandTitle}</span>
         </a>
 
         {/* Desktop Links */}
@@ -97,25 +98,26 @@ export default function Navbar() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '1.75rem',
+            gap: '1.55rem',
             listStyle: 'none',
             margin: 0,
             padding: 0,
           }}
         >
-          {NAV_ITEMS.map((item) => (
+          {t.navItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 onClick={(e) => handleLinkClick(e, item.id)}
                 className="nav-link-item"
                 style={{
-                  fontSize: '0.96rem',
+                  fontSize: '0.95rem',
                   fontWeight: 500,
                   color: '#4A252E',
                   position: 'relative',
                   paddingBlock: '0.25rem',
                   transition: 'color 0.2s ease',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {item.label}
@@ -124,28 +126,80 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right Controls: Music Toggle + Mobile Drawer Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        {/* Right Controls: Translate Dropdown + Music Toggle + Mobile Drawer Button */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
+          {/* Language Dropdown (Bengali / English) */}
+          <div
+            className="lang-select-wrap"
+            style={{
+              position: 'relative',
+              display: 'inline-flex',
+              alignItems: 'center',
+              borderRadius: '999px',
+              border: `1px solid ${scrolled ? 'rgba(118, 43, 61, 0.25)' : 'rgba(197, 164, 109, 0.6)'}`,
+              background: scrolled ? 'rgba(255, 248, 237, 0.92)' : 'rgba(255, 248, 237, 0.8)',
+              color: '#762B3D',
+              backdropFilter: 'blur(8px)',
+              paddingInline: '0.58rem 0.45rem',
+              height: '2.05rem',
+              gap: '0.28rem',
+            }}
+          >
+            <Globe size={14} color="#762B3D" style={{ flexShrink: 0, pointerEvents: 'none' }} />
+            <select
+              aria-label={t.languageLabel}
+              value={lang}
+              onChange={(e) => setLang(e.target.value)}
+              className="lang-select"
+              style={{
+                appearance: 'none',
+                WebkitAppearance: 'none',
+                background: 'transparent',
+                border: 'none',
+                color: '#762B3D',
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                paddingRight: '1.05rem',
+                cursor: 'pointer',
+                outline: 'none',
+                fontFamily: 'inherit',
+              }}
+            >
+              <option value="bn">বাংলা</option>
+              <option value="en">English</option>
+            </select>
+            <ChevronDown
+              size={13}
+              color="#762B3D"
+              style={{
+                position: 'absolute',
+                right: '0.48rem',
+                pointerEvents: 'none',
+              }}
+            />
+          </div>
+
           <MusicToggle scrolled={scrolled} />
+
           <button
             type="button"
             className="nav-mobile-btn"
-            aria-label={menuOpen ? 'মেনু বন্ধ করুন' : 'নেভিগেশন মেনু খুলুন'}
+            aria-label={menuOpen ? t.menuCloseAria : t.menuOpenAria}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
             style={{
               display: 'none',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '2.35rem',
-              height: '2.35rem',
+              width: '2.15rem',
+              height: '2.15rem',
               borderRadius: '999px',
               border: '1px solid rgba(118, 43, 61, 0.25)',
               background: 'rgba(255, 248, 237, 0.9)',
               color: '#762B3D',
             }}
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={17} /> : <Menu size={17} />}
           </button>
         </div>
       </nav>
@@ -175,7 +229,7 @@ export default function Navbar() {
                 gap: '0.35rem',
               }}
             >
-              {NAV_ITEMS.map((item) => (
+              {t.navItems.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
@@ -216,7 +270,11 @@ export default function Navbar() {
         .nav-link-item:hover::after {
           width: 100%;
         }
-        @media (max-width: 820px) {
+        .lang-select option {
+          background: #FFF8ED;
+          color: #762B3D;
+        }
+        @media (max-width: 900px) {
           .nav-desktop-list {
             display: none !important;
           }
@@ -224,10 +282,19 @@ export default function Navbar() {
             display: inline-flex !important;
           }
         }
-        @media (max-width: 400px) {
+        @media (max-width: 480px) {
+          .music-label-text {
+            display: none;
+          }
           .music-toggle-btn {
-            padding: 0.36rem 0.62rem !important;
-            font-size: 0.75rem !important;
+            padding: 0 !important;
+            width: 2.05rem;
+            height: 2.05rem;
+          }
+        }
+        @media (max-width: 350px) {
+          .nav-brand-title {
+            font-size: 0.85rem;
           }
         }
       `}</style>

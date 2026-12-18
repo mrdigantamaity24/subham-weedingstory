@@ -68,6 +68,15 @@ h1, h2, h3, h4, .font-serif-bn {
   margin: 0;
 }
 
+html[data-lang="en"] h1,
+html[data-lang="en"] h2,
+html[data-lang="en"] h3,
+html[data-lang="en"] h4,
+html[data-lang="en"] .font-serif-bn {
+  font-family: var(--font-serif-en);
+  letter-spacing: 0.01em;
+}
+
 p {
   margin: 0;
 }

@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MailOpen } from 'lucide-react';
-import { COUPLE_DATA, INVITATION_DATA, RECEPTION_DATA } from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
 import { AlpanaDivider, CornerFiligree, MangalGhatCrest } from './illustrations/BengaliMotifs';
 
 export default function FamilyInvitation() {
+  const { t } = useLanguage();
+
   return (
     <section id="invitation" className="section-pad wash-sage-rose">
       <div className="container-narrow">
@@ -57,42 +59,42 @@ export default function FamilyInvitation() {
 
           <span className="section-eyebrow">
             <MailOpen size={14} color="#762B3D" />
-            <span>প্রীতি ও শুভেচ্ছা বার্তা</span>
+            <span>{t.invitation.eyebrow}</span>
           </span>
 
           <h2 className="section-heading" style={{ marginTop: '0.9rem' }}>
-            {INVITATION_DATA.heading}
+            {t.invitation.heading}
           </h2>
 
           <AlpanaDivider />
 
-          <p className="invitation-body">{INVITATION_DATA.description}</p>
+          <p className="invitation-body">{t.invitation.description}</p>
 
           {/* Traditional Dual-Date Summary Strip — Reception Highlighted */}
           <div className="invitation-summary">
             <div className="inv-pill highlight">
-              <span className="inv-pill-label">শুভ বৌভাত • সাদর আমন্ত্রণ</span>
-              <span className="inv-pill-val">{RECEPTION_DATA.dateDisplay}</span>
-              <span className="inv-pill-day">{RECEPTION_DATA.dayDisplay}</span>
+              <span className="inv-pill-label">{t.invitation.receptionLabel}</span>
+              <span className="inv-pill-val font-serif-bn">{t.dates.receptionDate}</span>
+              <span className="inv-pill-day">{t.dates.receptionDay}</span>
             </div>
             <div className="inv-pill subtle">
-              <span className="inv-pill-label">শুভ বিবাহ</span>
-              <span className="inv-pill-val">{COUPLE_DATA.weddingDateDisplay}</span>
-              <span className="inv-pill-day">{COUPLE_DATA.weddingDayDisplay}</span>
+              <span className="inv-pill-label">{t.invitation.weddingLabel}</span>
+              <span className="inv-pill-val font-serif-bn">{t.dates.weddingDate}</span>
+              <span className="inv-pill-day">{t.dates.weddingDay}</span>
             </div>
           </div>
 
           {/* Floral Ribbon Sign-off */}
           <div
+            className="font-serif-bn"
             style={{
               marginTop: '1.75rem',
-              fontFamily: 'var(--font-serif-bn)',
-              fontSize: '1.15rem',
+              fontSize: '1.18rem',
               fontWeight: 600,
               color: '#762B3D',
             }}
           >
-            বিনীত নিবেদক — দাস ও দে পরিবারবর্গ
+            {t.invitation.signOff}
           </div>
         </motion.div>
       </div>
@@ -154,7 +156,6 @@ export default function FamilyInvitation() {
           color: #8A5D65;
         }
         .inv-pill-val {
-          font-family: var(--font-serif-bn);
           font-size: 1.2rem;
           font-weight: 700;
           color: #762B3D;

@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { CLOSING_DATA } from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
 import SunsetCoupleArch from './illustrations/SunsetCoupleArch';
 import { AlpanaDivider } from './illustrations/BengaliMotifs';
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer
       style={{
@@ -27,8 +29,8 @@ export default function Footer() {
           style={{ maxWidth: '820px', marginInline: 'auto' }}
         >
           <p
+            className="font-serif-bn"
             style={{
-              fontFamily: 'var(--font-serif-bn)',
               fontSize: 'clamp(1.35rem, 3.2vw, 2rem)',
               fontWeight: 600,
               color: '#762B3D',
@@ -37,17 +39,17 @@ export default function Footer() {
               marginInline: 'auto',
             }}
           >
-            “{CLOSING_DATA.blessingQuote}”
+            “{t.footer.blessingQuote}”
           </p>
 
           <AlpanaDivider />
 
           <div
+            className="font-serif-bn"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.55rem',
-              fontFamily: 'var(--font-serif-bn)',
               fontSize: 'clamp(1.6rem, 3.6vw, 2.25rem)',
               fontWeight: 700,
               color: '#541B29',
@@ -55,7 +57,7 @@ export default function Footer() {
             }}
           >
             <Heart size={20} color="#762B3D" fill="#D9A0A4" />
-            <span>{CLOSING_DATA.coupleSign}</span>
+            <span>{t.footer.coupleSign}</span>
             <Heart size={20} color="#762B3D" fill="#D9A0A4" />
           </div>
         </motion.div>
@@ -82,14 +84,14 @@ export default function Footer() {
           }}
         >
           <p
+            className="font-serif-bn"
             style={{
-              fontFamily: 'var(--font-serif-bn)',
               fontSize: '1.12rem',
               fontWeight: 600,
               color: '#762B3D',
             }}
           >
-            {CLOSING_DATA.footerLine}
+            {t.footer.footerLine}
           </p>
         </div>
       </div>

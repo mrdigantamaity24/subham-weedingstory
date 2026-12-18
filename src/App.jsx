@@ -1,5 +1,6 @@
 import React from 'react';
 import { MotionConfig } from 'framer-motion';
+import { LanguageProvider } from './context/LanguageContext';
 import WatercolorDefs from './components/illustrations/WatercolorDefs';
 import FloatingPetals from './components/FloatingPetals';
 import Navbar from './components/Navbar';
@@ -13,19 +14,21 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <WatercolorDefs />
-      <FloatingPetals />
-      <Navbar />
-      <main>
-        <Hero />
-        <LoveStory />
-        <WeddingDate />
-        <Reception />
-        <FamilyInvitation />
-        <Countdown />
-      </main>
-      <Footer />
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <WatercolorDefs />
+        <FloatingPetals />
+        <Navbar />
+        <main>
+          <Hero />
+          <LoveStory />
+          <WeddingDate />
+          <Reception />
+          <FamilyInvitation />
+          <Countdown />
+        </main>
+        <Footer />
+      </MotionConfig>
+    </LanguageProvider>
   );
 }

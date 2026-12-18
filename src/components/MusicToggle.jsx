@@ -1,158 +1,57 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { useLanguage } from '../context/useLanguage';
+import weddingMusicUrl from '../assets/wedding-music.mp3';
 
 /**
- * Generates a gentle, serene Bengali classical/folk-inspired instrumental
- * (soft Bansuri flute melody over a warm Tanpura drone in Raag Yaman-like scale)
- * using the Web Audio API. Never autoplays; starts only on user click.
+ * Toggles the background wedding music MP3 on user click.
+ * Never autoplays; starts only when the visitor clicks the button.
  */
-function createWeddingMusicEngine() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-
-  const ctx = new AudioCtx();
-  const master = ctx.createGain();
-  master.gain.value = 0.0001;
-  master.connect(ctx.destination);
-
-  // Warm Tanpura-like drone (Sa & Pa)
-  const droneFreqs = [130.81, 196.0, 261.63]; // C3, G3, C4
-  const droneOscs = droneFreqs.map((freq, idx) => {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = idx === 0 ? 'sine' : 'triangle';
-    osc.frequency.value = freq;
-    g.gain.value = idx === 0 ? 0.08 : 0.032;
-    osc.connect(g);
-    g.connect(master);
-    osc.start();
-    return osc;
-  });
-
-  // Gentle Raag Yaman-inspired auspicious wedding flute phrases (in Hz)
-  // C4=261.63, D4=293.66, E4=329.63, F#4=369.99, G4=392.00, A4=440.00, B4=493.88, C5=523.25
-  const melody = [
-    [329.63, 1.4],
-    [369.99, 1.1],
-    [392.0, 1.6],
-    [440.0, 1.2],
-    [392.0, 1.4],
-    [369.99, 1.0],
-    [329.63, 1.8],
-    [293.66, 1.2],
-    [261.63, 2.0],
-    [293.66, 1.1],
-    [329.63, 1.3],
-    [392.0, 1.5],
-    [493.88, 1.4],
-    [523.25, 2.1],
-    [493.88, 1.1],
-    [440.0, 1.2],
-    [392.0, 2.2],
-  ];
-
-  let step = 0;
-  let timerId = null;
-  let stopped = false;
-
-  const playNote = () => {
-    if (stopped) return;
-    const [freq, dur] = melody[step % melody.length];
-    step += 1;
-
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const env = ctx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-
-    // Subtle flute breath vibrato
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.frequency.value = 4.6;
-    lfoGain.gain.value = 2.2;
-    lfo.connect(lfoGain);
-    lfoGain.connect(osc.frequency);
-    lfo.start(now);
-    lfo.stop(now + dur + 0.3);
-
-    filter.type = 'lowpass';
-    filter.frequency.value = 1100;
-
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(0.14, now + 0.25);
-    env.gain.exponentialRampToValueAtTime(0.09, now + dur * 0.72);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.22);
-
-    osc.connect(filter);
-    filter.connect(env);
-    env.connect(master);
-
-    osc.start(now);
-    osc.stop(now + dur + 0.25);
-
-    timerId = window.setTimeout(playNote, dur * 920);
-  };
-
-  return {
-    start: async () => {
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setTargetAtTime(0.45, ctx.currentTime, 0.35);
-      if (!timerId) {
-        playNote();
-      }
-    },
-    pause: () => {
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
-    },
-    destroy: () => {
-      stopped = true;
-      if (timerId) window.clearTimeout(timerId);
-      droneOscs.forEach((o) => {
-        try {
-          o.stop();
-        } catch {
-          // ignore
-        }
-      });
-      if (ctx.state !== 'closed') {
-        ctx.close();
-      }
-    },
-  };
-}
-
 export default function MusicToggle({ scrolled }) {
+  const { t } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
-  const engineRef = useRef(null);
+  const audioRef = useRef(null);
 
   useEffect(() => {
+    const audio = new Audio(weddingMusicUrl);
+    audio.loop = true;
+    audio.preload = 'metadata';
+    audio.volume = 0.75;
+
+    const handleEnded = () => setIsPlaying(false);
+    const handlePause = () => setIsPlaying(false);
+    const handlePlay = () => setIsPlaying(true);
+
+    audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('pause', handlePause);
+    audio.addEventListener('play', handlePlay);
+    audioRef.current = audio;
+
     return () => {
-      if (engineRef.current) {
-        engineRef.current.destroy();
-        engineRef.current = null;
-      }
+      audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('play', handlePlay);
+      audio.pause();
+      audio.src = '';
+      audioRef.current = null;
     };
   }, []);
 
   const handleToggle = async () => {
-    if (!engineRef.current) {
-      engineRef.current = createWeddingMusicEngine();
-    }
-    if (!engineRef.current) return;
+    const audio = audioRef.current;
+    if (!audio) return;
 
-    if (isPlaying) {
-      engineRef.current.pause();
+    if (!audio.paused) {
+      audio.pause();
       setIsPlaying(false);
-    } else {
-      await engineRef.current.start();
+      return;
+    }
+
+    try {
+      await audio.play();
       setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
     }
   };
 
@@ -161,13 +60,14 @@ export default function MusicToggle({ scrolled }) {
       type="button"
       onClick={handleToggle}
       className="music-toggle-btn"
-      aria-label={isPlaying ? 'আবহ সঙ্গীত বন্ধ করুন' : 'বাঙালি আবহ সঙ্গীত চালু করুন'}
-      title={isPlaying ? 'সঙ্গীত বন্ধ করুন' : 'মৃদু আবহ সঙ্গীত শুনুন'}
+      aria-label={isPlaying ? t.music.stopAria : t.music.startAria}
+      title={isPlaying ? t.music.stopTitle : t.music.startTitle}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '0.42rem',
-        padding: '0.42rem 0.8rem',
+        justifyContent: 'center',
+        gap: '0.4rem',
+        padding: '0.42rem 0.78rem',
         borderRadius: '999px',
         fontSize: '0.82rem',
         fontWeight: 500,
@@ -185,7 +85,7 @@ export default function MusicToggle({ scrolled }) {
       }}
     >
       {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
-      <span>{isPlaying ? 'সুর বাজছে' : 'আবহ সুর'}</span>
+      <span className="music-label-text">{isPlaying ? t.music.playing : t.music.idle}</span>
     </button>
   );
 }

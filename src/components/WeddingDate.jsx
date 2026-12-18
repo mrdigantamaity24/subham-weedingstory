@@ -1,16 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, HeartHandshake } from 'lucide-react';
-import {
-  COUPLE_DATA,
-  JANUARY_2027_DAYS,
-  JANUARY_2027_WEEKDAYS,
-  RECEPTION_DATA,
-  toBengaliDigits,
-} from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
+import { JANUARY_2027_DAYS } from '../data/weddingData';
 import { AlpanaDivider, CornerFiligree, MangalGhatCrest } from './illustrations/BengaliMotifs';
 
 export default function WeddingDate() {
+  const { t, fmtDigits } = useLanguage();
+
   return (
     <section id="wedding-date" className="section-pad wash-ivory-peach">
       <div className="container-narrow">
@@ -23,12 +20,13 @@ export default function WeddingDate() {
         >
           <span className="section-eyebrow">
             <Calendar size={14} color="#762B3D" />
-            <span>শুভ দিনক্ষণ</span>
+            <span>{t.weddingDate.eyebrow}</span>
           </span>
-          <h2 className="section-heading">শুভ বিবাহের শুভক্ষণ</h2>
+          <h2 className="section-heading">{t.weddingDate.heading}</h2>
           <p className="section-sub">
-            মাঙ্গলিক শঙ্খধ্বনিতে শুভ পরিণয় ২৯ জানুয়ারি — আর প্রিয়জনদের সাদর বৌভাত আমন্ত্রণ{' '}
-            <strong style={{ color: '#762B3D' }}>{RECEPTION_DATA.dateDisplay}</strong>।
+            {t.weddingDate.subtitleBefore}{' '}
+            <strong style={{ color: '#762B3D' }}>{t.dates.receptionDate}</strong>
+            {t.weddingDate.subtitleAfter}
           </p>
           <AlpanaDivider />
         </motion.div>
@@ -69,12 +67,12 @@ export default function WeddingDate() {
                   borderRadius: '999px',
                 }}
               >
-                আপনাদের সাদর আমন্ত্রণ — শুভ বৌভাত
+                {t.weddingDate.cardBadge}
               </span>
 
               <div
+                className="font-serif-bn"
                 style={{
-                  fontFamily: 'var(--font-serif-bn)',
                   fontSize: 'clamp(2.15rem, 4.6vw, 3.1rem)',
                   fontWeight: 700,
                   color: '#762B3D',
@@ -82,7 +80,7 @@ export default function WeddingDate() {
                   marginTop: '0.55rem',
                 }}
               >
-                {RECEPTION_DATA.dateDisplay}
+                {t.dates.receptionDate}
               </div>
 
               <div
@@ -102,7 +100,9 @@ export default function WeddingDate() {
                 }}
               >
                 <HeartHandshake size={16} color="#E7C88B" />
-                <span>{RECEPTION_DATA.dayDisplay} • বৌভাত উৎসব</span>
+                <span>
+                  {t.dates.receptionDay} • {t.weddingDate.receptionPillSuffix}
+                </span>
               </div>
 
               {/* Subtle Secondary Wedding Date Reference */}
@@ -117,7 +117,8 @@ export default function WeddingDate() {
                   color: '#6E5056',
                 }}
               >
-                <strong style={{ color: '#762B3D' }}>শুভ বিবাহ:</strong> {COUPLE_DATA.weddingDateDisplay} ({COUPLE_DATA.weddingDayDisplay})
+                <strong style={{ color: '#762B3D' }}>{t.weddingDate.weddingPrefix}</strong>{' '}
+                {t.dates.weddingDate} ({t.dates.weddingDay})
               </div>
 
               <p
@@ -129,23 +130,23 @@ export default function WeddingDate() {
                   maxWidth: '340px',
                 }}
               >
-                শুভম ও সুপর্ণার শুভ বৌভাতের এই আনন্দঘন দিনে বরের নিজ বাসভবনে আপনাদের সাদর আমন্ত্রণ।
+                {t.weddingDate.cardNote}
               </p>
             </div>
 
             {/* Right Side: Illustrated January 2027 Calendar (31st Highlighted!) */}
             <div className="calendar-box">
               <div className="calendar-header">
-                <span style={{ fontFamily: 'var(--font-serif-bn)', fontWeight: 700, fontSize: '1.22rem', color: '#762B3D' }}>
-                  জানুয়ারি, ২০২৭
+                <span className="font-serif-bn" style={{ fontWeight: 700, fontSize: '1.22rem', color: '#762B3D' }}>
+                  {t.weddingDate.calendarMonth}
                 </span>
                 <span style={{ fontSize: '0.8rem', color: '#8A6741', fontWeight: 600 }}>
-                  আমন্ত্রণ: ৩১ জানুয়ারি
+                  {t.weddingDate.calendarTag}
                 </span>
               </div>
 
               <div className="calendar-weekdays">
-                {JANUARY_2027_WEEKDAYS.map((day) => (
+                {t.weddingDate.weekdays.map((day) => (
                   <div key={day} className="calendar-weekday">
                     {day}
                   </div>
@@ -166,15 +167,15 @@ export default function WeddingDate() {
                       className={`calendar-cell ${isReception ? 'is-reception-primary' : ''} ${isWedding ? 'is-wedding-subtle' : ''}`}
                       title={
                         isReception
-                          ? `${RECEPTION_DATA.dateDisplay} — শুভ বৌভাত (সাদর আমন্ত্রণ)`
+                          ? `${t.dates.receptionDate} — ${t.weddingDate.receptionTag}`
                           : isWedding
-                            ? `${COUPLE_DATA.weddingDateDisplay} — শুভ বিবাহ`
+                            ? `${t.dates.weddingDate} — ${t.weddingDate.weddingTag}`
                             : undefined
                       }
                     >
-                      <span>{toBengaliDigits(day)}</span>
-                      {isReception && <span className="cell-tag primary">বৌভাত</span>}
-                      {isWedding && <span className="cell-tag subtle">বিবাহ</span>}
+                      <span>{fmtDigits(day)}</span>
+                      {isReception && <span className="cell-tag primary">{t.weddingDate.receptionTag}</span>}
+                      {isWedding && <span className="cell-tag subtle">{t.weddingDate.weddingTag}</span>}
                     </div>
                   );
                 })}
@@ -183,10 +184,10 @@ export default function WeddingDate() {
               {/* Legend */}
               <div className="calendar-legend">
                 <span className="legend-item strong">
-                  <span className="legend-dot reception-primary" /> ৩১ জানুয়ারি — শুভ বৌভাত (আমন্ত্রণ)
+                  <span className="legend-dot reception-primary" /> {t.weddingDate.legendReception}
                 </span>
                 <span className="legend-item">
-                  <span className="legend-dot wedding-subtle" /> ২৯ জানুয়ারি — শুভ বিবাহ
+                  <span className="legend-dot wedding-subtle" /> {t.weddingDate.legendWedding}
                 </span>
               </div>
             </div>
@@ -271,7 +272,7 @@ export default function WeddingDate() {
           border: 1px dashed rgba(197, 164, 109, 0.65);
         }
         .cell-tag {
-          font-size: 0.54rem;
+          font-size: 0.5rem;
           line-height: 1;
           margin-top: 2px;
         }
@@ -340,7 +341,7 @@ export default function WeddingDate() {
             border-radius: 9px;
           }
           .cell-tag {
-            font-size: 0.48rem;
+            font-size: 0.44rem;
           }
         }
       `}</style>

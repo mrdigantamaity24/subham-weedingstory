@@ -1,11 +1,12 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { CalendarHeart, ChevronDown, Sparkles } from 'lucide-react';
-import { COUPLE_DATA, RECEPTION_DATA } from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
 import HeroCountrysideScene from './illustrations/HeroCountrysideScene';
 import { AlpanaDivider, CornerFiligree, MangalGhatCrest } from './illustrations/BengaliMotifs';
 
 export default function Hero() {
+  const { t } = useLanguage();
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -125,25 +126,25 @@ export default function Hero() {
             >
               <span className="section-eyebrow">
                 <Sparkles size={14} color="#C5A46D" />
-                <span>{COUPLE_DATA.conceptTitle}</span>
+                <span>{t.hero.conceptTitle}</span>
               </span>
             </motion.div>
 
-            {/* Main Heading: শুভ বিবাহ */}
+            {/* Main Heading */}
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.28 }}
               style={{
                 fontFamily: 'var(--font-serif-bn)',
-                fontSize: 'clamp(2.5rem, 6vw, 4.2rem)',
+                fontSize: 'clamp(2.4rem, 6vw, 4.2rem)',
                 fontWeight: 700,
                 color: '#762B3D',
                 letterSpacing: '0.02em',
                 lineHeight: 1.2,
               }}
             >
-              {COUPLE_DATA.heroHeading}
+              {t.hero.heading}
             </motion.h1>
 
             <AlpanaDivider className="hero-divider" />
@@ -163,16 +164,17 @@ export default function Hero() {
               }}
             >
               <span
+                className="font-serif-bn"
                 style={{
-                  fontFamily: 'var(--font-serif-bn)',
                   fontSize: 'clamp(1.75rem, 4.2vw, 2.75rem)',
                   fontWeight: 600,
                   color: '#4F1E2A',
                 }}
               >
-                {COUPLE_DATA.groomName}
+                {t.hero.groomName}
               </span>
               <span
+                className="font-serif-bn"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -182,23 +184,22 @@ export default function Hero() {
                   borderRadius: '999px',
                   border: '1px solid rgba(197, 164, 109, 0.75)',
                   background: 'rgba(243, 216, 199, 0.5)',
-                  fontFamily: 'var(--font-serif-bn)',
                   fontSize: '1.15rem',
                   color: '#762B3D',
                   fontWeight: 600,
                 }}
               >
-                {COUPLE_DATA.connector}
+                {t.hero.connector}
               </span>
               <span
+                className="font-serif-bn"
                 style={{
-                  fontFamily: 'var(--font-serif-bn)',
                   fontSize: 'clamp(1.75rem, 4.2vw, 2.75rem)',
                   fontWeight: 600,
                   color: '#4F1E2A',
                 }}
               >
-                {COUPLE_DATA.brideName}
+                {t.hero.brideName}
               </span>
             </motion.div>
 
@@ -216,7 +217,7 @@ export default function Hero() {
                 lineHeight: 1.8,
               }}
             >
-              {COUPLE_DATA.heroSubtitle}
+              {t.hero.subtitle}
             </motion.p>
 
             {/* Primary Highlighted Invitation Date Badge: Reception (31 Jan 2027) */}
@@ -237,6 +238,7 @@ export default function Hero() {
                 onClick={scrollToReception}
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
+                className="font-serif-bn"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -249,13 +251,14 @@ export default function Hero() {
                   color: '#FFF8ED',
                   border: '2px solid #C5A46D',
                   boxShadow: '0 14px 32px -8px rgba(118, 43, 61, 0.48), 0 0 0 4px rgba(197, 164, 109, 0.18)',
-                  fontFamily: 'var(--font-serif-bn)',
                   fontSize: 'clamp(1.04rem, 2.4vw, 1.28rem)',
                   fontWeight: 700,
                 }}
               >
                 <CalendarHeart size={20} color="#E7C88B" />
-                <span>শুভ বৌভাত (সাদর আমন্ত্রণ): {RECEPTION_DATA.dateDisplay}</span>
+                <span>
+                  {t.hero.receptionPillPrefix} {t.dates.receptionDate}
+                </span>
               </motion.button>
 
               <span
@@ -268,7 +271,7 @@ export default function Hero() {
                   borderRadius: '999px',
                 }}
               >
-                শুভ বিবাহ: {COUPLE_DATA.weddingDateDisplay} ({COUPLE_DATA.weddingDayDisplay})
+                {t.hero.weddingNotePrefix} {t.dates.weddingDate} ({t.dates.weddingDay})
               </span>
             </motion.div>
           </div>
@@ -300,7 +303,7 @@ export default function Hero() {
           <motion.button
             type="button"
             onClick={scrollToStory}
-            aria-label="পরবর্তী অংশে যান"
+            aria-label={t.hero.scrollAria}
             animate={{ y: [0, 7, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
             style={{
@@ -316,7 +319,7 @@ export default function Hero() {
               padding: '0.5rem 1rem',
             }}
           >
-            <span>নিচে স্ক্রল করুন</span>
+            <span>{t.hero.scrollLabel}</span>
             <ChevronDown size={20} color="#C5A46D" />
           </motion.button>
         </motion.div>

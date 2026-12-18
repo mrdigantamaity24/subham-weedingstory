@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { COUPLE_DATA } from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
 import GroomPortrait from './illustrations/GroomPortrait';
 import BridePortrait from './illustrations/BridePortrait';
 import { AlpanaDivider, CornerFiligree } from './illustrations/BengaliMotifs';
 
-function PortraitCard({ person, PortraitComponent, accentColor, delay }) {
+function PortraitCard({ person, labels, PortraitComponent, accentColor, delay }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -65,7 +65,6 @@ function PortraitCard({ person, PortraitComponent, accentColor, delay }) {
 
       <h3
         style={{
-          fontFamily: 'var(--font-serif-bn)',
           fontSize: 'clamp(1.5rem, 3vw, 1.95rem)',
           fontWeight: 700,
           color: '#762B3D',
@@ -87,13 +86,13 @@ function PortraitCard({ person, PortraitComponent, accentColor, delay }) {
         }}
       >
         <p>
-          <strong style={{ color: '#762B3D', fontWeight: 600 }}>নাম:</strong> {person.name}
+          <strong style={{ color: '#762B3D', fontWeight: 600 }}>{labels.nameLabel}</strong> {person.name}
         </p>
         <p>
-          <strong style={{ color: '#762B3D', fontWeight: 600 }}>পিতা:</strong> {person.father}
+          <strong style={{ color: '#762B3D', fontWeight: 600 }}>{labels.fatherLabel}</strong> {person.father}
         </p>
         <p>
-          <strong style={{ color: '#762B3D', fontWeight: 600 }}>মাতা:</strong> {person.mother}
+          <strong style={{ color: '#762B3D', fontWeight: 600 }}>{labels.motherLabel}</strong> {person.mother}
         </p>
       </div>
 
@@ -115,6 +114,8 @@ function PortraitCard({ person, PortraitComponent, accentColor, delay }) {
 }
 
 export default function LoveStory() {
+  const { t } = useLanguage();
+
   return (
     <section id="story" className="section-pad wash-sage-rose">
       <div className="container-wide">
@@ -127,24 +128,24 @@ export default function LoveStory() {
         >
           <span className="section-eyebrow">
             <Heart size={14} color="#762B3D" fill="#D9A0A4" />
-            <span>আমাদের পরিচয়</span>
+            <span>{t.story.eyebrow}</span>
           </span>
-          <h2 className="section-heading">একটি নতুন গল্পের শুরু</h2>
-          <p className="section-sub">
-            দুটি পরিবারের স্নেহ, আশীর্বাদ ও ভালোবাসায় গাঁথা দুই মনের চিরন্তন মিলনের কাহিনী।
-          </p>
+          <h2 className="section-heading">{t.story.heading}</h2>
+          <p className="section-sub">{t.story.subtitle}</p>
           <AlpanaDivider />
         </motion.div>
 
         <div className="story-grid">
           <PortraitCard
-            person={COUPLE_DATA.groom}
+            person={t.story.groom}
+            labels={t.story}
             PortraitComponent={GroomPortrait}
             accentColor="#A7B59A"
             delay={0.1}
           />
           <PortraitCard
-            person={COUPLE_DATA.bride}
+            person={t.story.bride}
+            labels={t.story}
             PortraitComponent={BridePortrait}
             accentColor="#D9A0A4"
             delay={0.22}

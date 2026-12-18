@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CalendarCheck2, Home, MapPin, Navigation, Sparkles } from 'lucide-react';
-import { RECEPTION_DATA } from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
+import { RECEPTION_MAP_URL } from '../data/weddingData';
 import BengaliHouseReception from './illustrations/BengaliHouseReception';
 import { AlpanaDivider, CornerFiligree } from './illustrations/BengaliMotifs';
 
 export default function Reception() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="reception"
@@ -84,12 +87,11 @@ export default function Reception() {
             }}
           >
             <Sparkles size={14} color="#E7C88B" />
-            <span>বিশেষ প্রীতিভোজ ও বৌভাত উৎসব</span>
+            <span>{t.reception.eyebrow}</span>
           </span>
 
           <h2
             style={{
-              fontFamily: 'var(--font-serif-bn)',
               fontSize: 'clamp(2.15rem, 4.8vw, 3.35rem)',
               fontWeight: 700,
               color: '#FFF8ED',
@@ -97,7 +99,7 @@ export default function Reception() {
               lineHeight: 1.28,
             }}
           >
-            {RECEPTION_DATA.heading}
+            {t.reception.heading}
           </h2>
 
           <AlpanaDivider color="#E5CFA4" accent="#F3D8C7" />
@@ -159,9 +161,9 @@ export default function Reception() {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', color: '#E8CC93', fontSize: '0.95rem', fontWeight: 600 }}>
               <CalendarCheck2 size={18} />
-              <span>বৌভাতের শুভ তারিখ ({RECEPTION_DATA.dayDisplay})</span>
+              <span>{t.reception.dateLabel}</span>
             </div>
-            <div className="reception-date-big">{RECEPTION_DATA.dateDisplay}</div>
+            <div className="reception-date-big font-serif-bn">{t.dates.receptionDate}</div>
           </motion.div>
 
           {/* Content Grid: House Illustration + Venue & Address */}
@@ -179,32 +181,32 @@ export default function Reception() {
             <div className="reception-details-box">
               <div className="venue-badge">
                 <Home size={18} color="#762B3D" />
-                <span>আমন্ত্রণ স্থান</span>
+                <span>{t.reception.venueBadge}</span>
               </div>
 
-              <h3 className="venue-title">{RECEPTION_DATA.venueTitle}</h3>
+              <h3 className="venue-title">{t.reception.venueTitle}</h3>
 
               <div className="address-block">
                 <MapPin size={21} color="#C5A46D" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
                 <div>
                   <div style={{ fontSize: '0.84rem', color: '#8A5D65', fontWeight: 600, marginBottom: '0.2rem' }}>
-                    সম্পূর্ণ ঠিকানা
+                    {t.reception.addressLabel}
                   </div>
-                  <p className="address-text">{RECEPTION_DATA.address}</p>
+                  <p className="address-text">{t.reception.address}</p>
                 </div>
               </div>
 
               <div style={{ marginTop: '1.6rem' }}>
                 <motion.a
-                  href={RECEPTION_DATA.mapUrl}
+                  href={RECEPTION_MAP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ y: -2, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="map-cta-button"
+                  className="map-cta-button font-serif-bn"
                 >
                   <Navigation size={18} />
-                  <span>{RECEPTION_DATA.mapButtonLabel}</span>
+                  <span>{t.reception.mapButtonLabel}</span>
                 </motion.a>
               </div>
             </div>

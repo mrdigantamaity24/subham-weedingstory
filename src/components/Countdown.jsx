@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Sparkles } from 'lucide-react';
-import { COUPLE_DATA, RECEPTION_DATA, toBengaliDigits } from '../data/weddingData';
+import { useLanguage } from '../context/useLanguage';
 import { AlpanaDivider } from './illustrations/BengaliMotifs';
 
 /**
@@ -21,11 +21,8 @@ function getRemainingTime(targetDate) {
   return { days, hours, minutes, seconds, started: false };
 }
 
-function formatPadBn(num) {
-  return toBengaliDigits(String(num).padStart(2, '0'));
-}
-
 export default function Countdown() {
+  const { t, fmtDigits } = useLanguage();
   const receptionTarget = new Date(2027, 0, 31, 0, 0, 0);
   const weddingTarget = new Date(2027, 0, 29, 0, 0, 0);
 
@@ -42,18 +39,20 @@ export default function Countdown() {
     return () => window.clearInterval(timer);
   }, []);
 
+  const pad = (num) => fmtDigits(String(num).padStart(2, '0'));
+
   const receptionUnits = [
-    { label: 'দিন', value: toBengaliDigits(receptionLeft.days) },
-    { label: 'ঘণ্টা', value: formatPadBn(receptionLeft.hours) },
-    { label: 'মিনিট', value: formatPadBn(receptionLeft.minutes) },
-    { label: 'সেকেন্ড', value: formatPadBn(receptionLeft.seconds) },
+    { label: t.countdown.units.days, value: fmtDigits(receptionLeft.days) },
+    { label: t.countdown.units.hours, value: pad(receptionLeft.hours) },
+    { label: t.countdown.units.minutes, value: pad(receptionLeft.minutes) },
+    { label: t.countdown.units.seconds, value: pad(receptionLeft.seconds) },
   ];
 
   const weddingUnits = [
-    { label: 'দিন', value: toBengaliDigits(weddingLeft.days) },
-    { label: 'ঘণ্টা', value: formatPadBn(weddingLeft.hours) },
-    { label: 'মিনিট', value: formatPadBn(weddingLeft.minutes) },
-    { label: 'সেকেন্ড', value: formatPadBn(weddingLeft.seconds) },
+    { label: t.countdown.units.days, value: fmtDigits(weddingLeft.days) },
+    { label: t.countdown.units.hours, value: pad(weddingLeft.hours) },
+    { label: t.countdown.units.minutes, value: pad(weddingLeft.minutes) },
+    { label: t.countdown.units.seconds, value: pad(weddingLeft.seconds) },
   ];
 
   return (
@@ -68,12 +67,10 @@ export default function Countdown() {
         >
           <span className="section-eyebrow">
             <Clock size={14} color="#762B3D" />
-            <span>সময় গণনা</span>
+            <span>{t.countdown.eyebrow}</span>
           </span>
-          <h2 className="section-heading">আর মাত্র কিছুদিনের অপেক্ষা</h2>
-          <p className="section-sub">
-            শুভ বৌভাত উৎসবের মধুর ক্ষণ এগিয়ে আসছে প্রতিটি মুহূর্তে।
-          </p>
+          <h2 className="section-heading">{t.countdown.heading}</h2>
+          <p className="section-sub">{t.countdown.subtitle}</p>
           <AlpanaDivider />
         </motion.div>
 
@@ -101,24 +98,24 @@ export default function Countdown() {
               }}
             >
               <Sparkles size={14} color="#E7C88B" />
-              <span>আমন্ত্রিত উৎসব — শুভ বৌভাত</span>
+              <span>{t.countdown.receptionBadge}</span>
             </span>
 
             <div
+              className="font-serif-bn"
               style={{
-                fontFamily: 'var(--font-serif-bn)',
                 fontSize: 'clamp(1.35rem, 3.2vw, 1.85rem)',
                 fontWeight: 700,
                 color: '#FFF8ED',
                 marginTop: '0.6rem',
               }}
             >
-              {RECEPTION_DATA.dateDisplay} ({RECEPTION_DATA.dayDisplay})
+              {t.dates.receptionDate} ({t.dates.receptionDay})
             </div>
 
             {receptionLeft.started && (
               <div style={{ marginTop: '0.35rem', color: '#F6E2BA', fontWeight: 600 }}>
-                শুভ বৌভাত উৎসব শুরু হয়েছে!
+                {t.countdown.receptionStarted}
               </div>
             )}
           </div>
@@ -131,7 +128,7 @@ export default function Countdown() {
                   initial={{ opacity: 0.6, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="countdown-number-royal"
+                  className="countdown-number-royal font-serif-bn"
                 >
                   {unit.value}
                 </motion.span>
@@ -149,19 +146,19 @@ export default function Countdown() {
           transition={{ duration: 0.75, delay: 0.14 }}
           className="parchment-card wedding-countdown-strip"
         >
-          <div className="wed-strip-head">
+          <div className="wed-strip-head font-serif-bn">
             <span style={{ color: '#762B3D', fontWeight: 700 }}>
-              শুভ বিবাহ — {COUPLE_DATA.weddingDateDisplay}
+              {t.countdown.weddingPrefix} {t.dates.weddingDate}
             </span>
             <span style={{ fontSize: '0.84rem', color: '#6E5056' }}>
-              {weddingLeft.started ? 'শুভ মুহূর্ত শুরু হয়েছে!' : `${COUPLE_DATA.weddingDayDisplay}`}
+              {weddingLeft.started ? t.countdown.weddingStarted : t.dates.weddingDay}
             </span>
           </div>
 
           <div className="wed-strip-units">
             {weddingUnits.map((unit) => (
               <div key={unit.label} className="wed-strip-tile">
-                <span className="wed-strip-num">{unit.value}</span>
+                <span className="wed-strip-num font-serif-bn">{unit.value}</span>
                 <span className="wed-strip-lbl">{unit.label}</span>
               </div>
             ))}
@@ -197,7 +194,6 @@ export default function Countdown() {
           box-shadow: 0 12px 26px -12px rgba(28, 7, 12, 0.45);
         }
         .countdown-number-royal {
-          font-family: var(--font-serif-bn);
           font-size: clamp(2rem, 4.8vw, 3.05rem);
           font-weight: 700;
           color: #762B3D;
@@ -223,7 +219,6 @@ export default function Countdown() {
           display: flex;
           flex-direction: column;
           gap: 0.2rem;
-          font-family: var(--font-serif-bn);
           font-size: 1.05rem;
         }
         .wed-strip-units {
@@ -243,7 +238,6 @@ export default function Countdown() {
           align-items: center;
         }
         .wed-strip-num {
-          font-family: var(--font-serif-bn);
           font-size: 1.32rem;
           font-weight: 700;
           color: #762B3D;
