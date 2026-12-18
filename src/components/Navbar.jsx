@@ -53,52 +53,13 @@ export default function Navbar() {
           gap: '0.65rem',
         }}
       >
-        {/* Couple Monogram / Brand */}
-        <a
-          href="#hero"
-          onClick={(e) => handleLinkClick(e, 'hero')}
-          className="nav-brand-link"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.48rem',
-            fontFamily: 'var(--font-serif-bn)',
-            fontWeight: 700,
-            fontSize: 'clamp(0.92rem, 3.3vw, 1.12rem)',
-            color: '#762B3D',
-            whiteSpace: 'nowrap',
-            flexShrink: 0,
-          }}
-        >
-          <span
-            aria-hidden="true"
-            style={{
-              width: '1.85rem',
-              height: '1.85rem',
-              borderRadius: '999px',
-              background: 'linear-gradient(135deg, #762B3D, #963B51)',
-              color: '#FFF8ED',
-              border: '1.5px solid #C5A46D',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '0.78rem',
-              fontWeight: 600,
-              boxShadow: '0 4px 12px rgba(118, 43, 61, 0.2)',
-            }}
-          >
-            {t.brandMonogram}
-          </span>
-          <span className="nav-brand-title">{t.brandTitle}</span>
-        </a>
-
         {/* Desktop Links */}
         <ul
           className="nav-desktop-list"
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '1.55rem',
+            gap: '1.65rem',
             listStyle: 'none',
             margin: 0,
             padding: 0,
@@ -127,7 +88,10 @@ export default function Navbar() {
         </ul>
 
         {/* Right Controls: Translate Dropdown + Music Toggle + Mobile Drawer Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
+        <div
+          className="nav-right-controls"
+          style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0, marginLeft: 'auto' }}
+        >
           {/* Language Dropdown (Bengali / English) */}
           <div
             className="lang-select-wrap"
@@ -290,11 +254,6 @@ export default function Navbar() {
             padding: 0 !important;
             width: 2.05rem;
             height: 2.05rem;
-          }
-        }
-        @media (max-width: 350px) {
-          .nav-brand-title {
-            font-size: 0.85rem;
           }
         }
       `}</style>

@@ -145,6 +145,13 @@ img, svg {
   max-width: 100%;
 }
 
+@media (max-width: 480px) {
+  .section-eyebrow {
+    font-size: 0.76rem;
+    padding: 0.28rem 0.78rem;
+  }
+}
+
 .section-heading {
   font-family: var(--font-serif-bn);
   font-size: clamp(1.75rem, 4.4vw, 2.9rem);

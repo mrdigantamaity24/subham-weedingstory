@@ -4,18 +4,21 @@ import { useLanguage } from '../context/useLanguage';
 import weddingMusicUrl from '../assets/wedding-music.mp3';
 
 /**
- * Toggles the background wedding music MP3 on user click.
- * Never autoplays; starts only when the visitor clicks the button.
+ * Plays the wedding background music automatically on page open/reload.
+ * If the browser blocks unmuted autoplay on initial load, seamlessly starts
+ * on the visitor's first interaction anywhere on the page unless manually muted.
  */
 export default function MusicToggle({ scrolled }) {
   const { t } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
+  const userMutedRef = useRef(false);
+  const cleanupUnlockRef = useRef(null);
 
   useEffect(() => {
     const audio = new Audio(weddingMusicUrl);
     audio.loop = true;
-    audio.preload = 'metadata';
+    audio.preload = 'auto';
     audio.volume = 0.75;
 
     const handleEnded = () => setIsPlaying(false);
@@ -27,7 +30,51 @@ export default function MusicToggle({ scrolled }) {
     audio.addEventListener('play', handlePlay);
     audioRef.current = audio;
 
+    const removeUnlockListeners = () => {
+      if (cleanupUnlockRef.current) {
+        cleanupUnlockRef.current();
+        cleanupUnlockRef.current = null;
+      }
+    };
+
+    const tryPlay = async () => {
+      if (userMutedRef.current || !audioRef.current) return;
+      try {
+        await audio.play();
+        setIsPlaying(true);
+        removeUnlockListeners();
+      } catch {
+        setIsPlaying(false);
+      }
+    };
+
+    // Fallback unlock when browser blocks immediate autoplay until first user gesture
+    const handleFirstInteraction = (e) => {
+      if (userMutedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      if (e?.target && typeof e.target.closest === 'function' && e.target.closest('.music-toggle-btn')) {
+        return;
+      }
+      tryPlay();
+    };
+
+    const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
+    unlockEvents.forEach((evt) => {
+      window.addEventListener(evt, handleFirstInteraction, { passive: true });
+    });
+    cleanupUnlockRef.current = () => {
+      unlockEvents.forEach((evt) => {
+        window.removeEventListener(evt, handleFirstInteraction);
+      });
+    };
+
+    // Attempt immediate playback when site opens or reloads
+    tryPlay();
+
     return () => {
+      removeUnlockListeners();
       audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('pause', handlePause);
       audio.removeEventListener('play', handlePlay);
@@ -41,12 +88,19 @@ export default function MusicToggle({ scrolled }) {
     const audio = audioRef.current;
     if (!audio) return;
 
+    if (cleanupUnlockRef.current) {
+      cleanupUnlockRef.current();
+      cleanupUnlockRef.current = null;
+    }
+
     if (!audio.paused) {
+      userMutedRef.current = true;
       audio.pause();
       setIsPlaying(false);
       return;
     }
 
+    userMutedRef.current = false;
     try {
       await audio.play();
       setIsPlaying(true);

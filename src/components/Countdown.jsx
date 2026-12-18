@@ -23,16 +23,17 @@ function getRemainingTime(targetDate) {
 
 export default function Countdown() {
   const { t, fmtDigits } = useLanguage();
-  const receptionTarget = new Date(2027, 0, 31, 0, 0, 0);
-  const weddingTarget = new Date(2027, 0, 29, 0, 0, 0);
+  // Target midday (12:00) for Boubhat Reception and evening (18:00) for Wedding ceremony
+  const receptionTarget = new Date(2027, 0, 31, 12, 0, 0);
+  const weddingTarget = new Date(2027, 0, 29, 18, 0, 0);
 
   const [receptionLeft, setReceptionLeft] = useState(() => getRemainingTime(receptionTarget));
   const [weddingLeft, setWeddingLeft] = useState(() => getRemainingTime(weddingTarget));
 
   useEffect(() => {
     const tick = () => {
-      setReceptionLeft(getRemainingTime(new Date(2027, 0, 31, 0, 0, 0)));
-      setWeddingLeft(getRemainingTime(new Date(2027, 0, 29, 0, 0, 0)));
+      setReceptionLeft(getRemainingTime(new Date(2027, 0, 31, 12, 0, 0)));
+      setWeddingLeft(getRemainingTime(new Date(2027, 0, 29, 18, 0, 0)));
     };
     tick();
     const timer = window.setInterval(tick, 1000);

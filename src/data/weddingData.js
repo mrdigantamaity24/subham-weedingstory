@@ -32,8 +32,6 @@ export const JANUARY_2027_DAYS = [
 export const TRANSLATIONS = {
   bn: {
     metaTitle: 'একটি নতুন পথচলা — শুভম ও সুপর্ণা | শুভ বৌভাতের আমন্ত্রণ',
-    brandMonogram: 'শু·সু',
-    brandTitle: 'শুভম ও সুপর্ণা',
     navAriaLabel: 'প্রধান নেভিগেশন',
     navItems: [
       { id: 'hero', label: 'প্রচ্ছদ' },
@@ -153,8 +151,6 @@ export const TRANSLATIONS = {
 
   en: {
     metaTitle: 'A New Journey Together — Subham & Suparna | Wedding Reception Invitation',
-    brandMonogram: 'S·S',
-    brandTitle: 'Subham & Suparna',
     navAriaLabel: 'Primary Navigation',
     navItems: [
       { id: 'hero', label: 'Home' },
@@ -204,14 +200,14 @@ export const TRANSLATIONS = {
       groom: {
         roleLabel: 'Subham — The Groom',
         name: 'Subham Das',
-        father: 'Gautam Das',
+        father: 'Goutam Das',
         mother: 'Suchitra Das',
         note: "Gentle in nature, warm at heart, and raised with family love—ready to walk life's beautiful path together.",
       },
       bride: {
         roleLabel: 'Suparna — The Bride',
         name: 'Suparna Dey',
-        father: 'Nitai Dey',
+        father: 'Netai Dey',
         mother: 'Indira Dey',
         note: 'Graced with a serene smile, affection, and warmth—bringing gentle light into a new home.',
       },

@@ -81,6 +81,7 @@ export default function Hero() {
           transition={{ duration: 0.85, ease: 'easeOut' }}
         >
           <div
+            className="hero-inner-frame"
             style={{
               maxWidth: '860px',
               marginInline: 'auto',
@@ -154,37 +155,40 @@ export default function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.38 }}
+              className="hero-couple-names-row"
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
+                flexWrap: 'nowrap',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.65rem 1.15rem',
+                gap: 'clamp(0.45rem, 2vw, 1.15rem)',
                 marginTop: '0.6rem',
               }}
             >
               <span
-                className="font-serif-bn"
+                className="font-serif-bn hero-couple-name"
                 style={{
-                  fontSize: 'clamp(1.75rem, 4.2vw, 2.75rem)',
+                  fontSize: 'clamp(1.18rem, 4.7vw, 2.75rem)',
                   fontWeight: 600,
                   color: '#4F1E2A',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {t.hero.groomName}
               </span>
               <span
-                className="font-serif-bn"
+                className="font-serif-bn hero-couple-connector"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '2.4rem',
-                  height: '2.4rem',
+                  width: 'clamp(1.65rem, 5.2vw, 2.4rem)',
+                  height: 'clamp(1.65rem, 5.2vw, 2.4rem)',
+                  flexShrink: 0,
                   borderRadius: '999px',
                   border: '1px solid rgba(197, 164, 109, 0.75)',
                   background: 'rgba(243, 216, 199, 0.5)',
-                  fontSize: '1.15rem',
+                  fontSize: 'clamp(0.82rem, 2.6vw, 1.15rem)',
                   color: '#762B3D',
                   fontWeight: 600,
                 }}
@@ -192,11 +196,12 @@ export default function Hero() {
                 {t.hero.connector}
               </span>
               <span
-                className="font-serif-bn"
+                className="font-serif-bn hero-couple-name"
                 style={{
-                  fontSize: 'clamp(1.75rem, 4.2vw, 2.75rem)',
+                  fontSize: 'clamp(1.18rem, 4.7vw, 2.75rem)',
                   fontWeight: 600,
                   color: '#4F1E2A',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {t.hero.brideName}
@@ -344,6 +349,9 @@ export default function Hero() {
             min-height: auto !important;
             padding-top: 4.5rem !important;
             padding-bottom: 2rem !important;
+          }
+          .hero-inner-frame {
+            padding: 1.2rem 0.35rem 1rem !important;
           }
           .hidden-xs {
             display: none !important;
