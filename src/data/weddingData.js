@@ -14,12 +14,7 @@ export function formatDigits(value, lang = 'bn') {
   return lang === 'bn' ? toBengaliDigits(value) : String(value);
 }
 
-export const MAP_QUERY_ADDRESS =
-  'বাসাপাড়া, মুরানসোল, বেলপাহাড়ি, বিনপুর–২, ঝাড়গ্রাম, পশ্চিমবঙ্গ – ৭২১৫০১';
-
-export const RECEPTION_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  MAP_QUERY_ADDRESS
-)}`;
+export const RECEPTION_MAP_URL = 'https://maps.app.goo.gl/WCK5R2Xc4S8kxtLL9?g_st=aw';
 
 /**
  * January 2027 calendar grid (Jan 1, 2027 is Friday; 31 days total).
@@ -157,9 +152,9 @@ export const TRANSLATIONS = {
   },
 
   en: {
-    metaTitle: 'A New Journey Together — Shubham & Suparna | Wedding Reception Invitation',
+    metaTitle: 'A New Journey Together — Subham & Suparna | Wedding Reception Invitation',
     brandMonogram: 'S·S',
-    brandTitle: 'Shubham & Suparna',
+    brandTitle: 'Subham & Suparna',
     navAriaLabel: 'Primary Navigation',
     navItems: [
       { id: 'hero', label: 'Home' },
@@ -180,9 +175,9 @@ export const TRANSLATIONS = {
       stopTitle: 'Pause music',
     },
     hero: {
-      conceptTitle: 'A New Journey Together — Shubham & Suparna',
+      conceptTitle: 'A New Journey Together — Subham & Suparna',
       heading: 'Auspicious Wedding',
-      groomName: 'Shubham Das',
+      groomName: 'Subham Das',
       connector: '&',
       brideName: 'Suparna Dey',
       subtitle:
@@ -207,8 +202,8 @@ export const TRANSLATIONS = {
       fatherLabel: 'Father:',
       motherLabel: 'Mother:',
       groom: {
-        roleLabel: 'Shubham — The Groom',
-        name: 'Shubham Das',
+        roleLabel: 'Subham — The Groom',
+        name: 'Subham Das',
         father: 'Gautam Das',
         mother: 'Suchitra Das',
         note: "Gentle in nature, warm at heart, and raised with family love—ready to walk life's beautiful path together.",
@@ -228,10 +223,10 @@ export const TRANSLATIONS = {
         'With sacred conch-shell blessings, the wedding takes place on 29 January — and we warmly invite you to the Reception on',
       subtitleAfter: '.',
       cardBadge: 'Your Cordial Invitation — Wedding Reception',
-      receptionPillSuffix: 'Reception Feast',
+      receptionPillSuffix: 'Reception Celebration',
       weddingPrefix: 'Wedding Ceremony:',
       cardNote:
-        "You are warmly invited to the Groom's residence on this joyful occasion of Shubham & Suparna's Wedding Reception.",
+        "You are warmly invited to the Groom's residence on this joyful occasion of Subham & Suparna's Wedding Reception.",
       calendarMonth: 'January, 2027',
       calendarTag: 'Invited: 31 Jan',
       weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -241,7 +236,7 @@ export const TRANSLATIONS = {
       legendWedding: '29 January — Wedding',
     },
     reception: {
-      eyebrow: 'Grand Reception & Feast',
+      eyebrow: 'Grand Reception Celebration',
       heading: 'Wedding Reception Invitation',
       dateLabel: 'Auspicious Reception Date (Sunday)',
       venueBadge: 'Venue',
@@ -277,7 +272,7 @@ export const TRANSLATIONS = {
     },
     footer: {
       blessingQuote: 'In this new journey of love, your blessings are our greatest treasure.',
-      coupleSign: 'Shubham & Suparna',
+      coupleSign: 'Subham & Suparna',
       footerLine: 'With Warmth & Respect, Both Families',
     },
   },
