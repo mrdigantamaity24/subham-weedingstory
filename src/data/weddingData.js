@@ -147,6 +147,14 @@ export const TRANSLATIONS = {
       coupleSign: 'শুভম ও সুপর্ণা',
       footerLine: 'সস্নেহে ও সশ্রদ্ধায়, দুই পরিবার',
     },
+    entrance: {
+      eyebrow: 'শুভ আমন্ত্রণ',
+      title: 'শুভম ও সুপর্ণা',
+      subtitle: 'একটি নতুন পথচলার আনন্দঘন গল্পে আপনাকে স্বাগতম',
+      message: 'মৃদু বাঙালি আবহ সুরের সাথে কি আমাদের আমন্ত্রণপত্রটি উপভোগ করতে চান?',
+      withMusic: 'আবহ সুর সহ প্রবেশ করুন',
+      withoutMusic: 'সুর ছাড়াই প্রবেশ করুন',
+    },
   },
 
   en: {
@@ -270,6 +278,14 @@ export const TRANSLATIONS = {
       blessingQuote: 'In this new journey of love, your blessings are our greatest treasure.',
       coupleSign: 'Subham & Suparna',
       footerLine: 'With Warmth & Respect, Both Families',
+    },
+    entrance: {
+      eyebrow: 'Cordial Invitation',
+      title: 'Subham & Suparna',
+      subtitle: 'Welcome to the storybook celebration of our new journey together',
+      message: 'Would you like to experience our wedding invitation with gentle background music?',
+      withMusic: 'Enter With Music',
+      withoutMusic: 'Enter Without Music',
     },
   },
 };
